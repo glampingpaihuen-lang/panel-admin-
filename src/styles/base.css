@@ -1,0 +1,377 @@
+/* ===========================================================
+   Hotel Rosalinda Campestre del Llano — identidad visual
+   Verde bosque · negro · arena · marfil · champagne
+   =========================================================== */
+:root {
+  --forest: #1f3a2c;
+  --forest-deep: #14261d;
+  --forest-ink: #0f1c15;
+  --black: #0d0f0e;
+  --sand: #e6e6e6;
+  --beige: #ffffff;
+  --beige-2: #f2f2f2;
+  --ivory: #ffffff;
+  --gold: #c5a66a;
+  --gold-soft: #e2cf9f;
+  --gold-deep: #a5864b;
+  --ink: #1b1e1c;
+  --muted: #6b6b6b;
+  --line: rgba(17, 17, 17, 0.1);
+  --line-light: rgba(255, 255, 255, 0.2);
+
+  --serif: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 2px;
+  --container: 1240px;
+  --header-h: 92px;
+  --shadow: 0 30px 60px -30px rgba(13, 15, 14, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink);
+  background: var(--ivory);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+img,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: 0.005em;
+}
+p {
+  margin: 0 0 1em;
+}
+::selection {
+  background: var(--gold-soft);
+  color: var(--forest-ink);
+}
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 48px, var(--container));
+  margin-inline: auto;
+}
+.center {
+  text-align: center;
+}
+.mt-m {
+  margin-top: 28px;
+}
+.mt-l {
+  margin-top: 56px;
+}
+
+/* ---------- Tipografía ---------- */
+.kicker {
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 0 0 18px;
+}
+.kicker--light {
+  color: var(--gold-soft);
+}
+.display {
+  font-size: clamp(2.3rem, 4.2vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.08;
+  color: var(--forest-ink);
+}
+.display-sm {
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.12;
+  color: var(--forest-ink);
+}
+.lead {
+  font-size: 1.06rem;
+  color: #3f423e;
+  line-height: 1.9;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px auto 26px;
+  color: var(--gold);
+}
+.ornament i {
+  width: 42px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.ornament b {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid currentColor;
+}
+.ornament--left {
+  justify-content: flex-start;
+  margin-left: 0;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  --bg: transparent;
+  --fg: var(--ink);
+  --bd: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 28px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.45s var(--ease), border-color 0.45s var(--ease), background 0.45s var(--ease), transform 0.45s var(--ease);
+  white-space: nowrap;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--hover-bg, var(--forest-ink));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s var(--ease-out);
+}
+.btn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.btn:hover {
+  color: var(--hover-fg, var(--ivory));
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn--gold {
+  --bg: var(--gold);
+  --fg: var(--forest-ink);
+  --bd: var(--gold);
+  --hover-bg: var(--gold-soft);
+  --hover-fg: var(--forest-ink);
+}
+.btn--dark {
+  --bg: var(--forest);
+  --fg: var(--ivory);
+  --bd: var(--forest);
+  --hover-bg: var(--black);
+}
+.btn--light {
+  --bg: var(--ivory);
+  --fg: var(--forest-ink);
+  --bd: var(--ivory);
+  --hover-bg: var(--gold);
+  --hover-fg: var(--forest-ink);
+}
+.btn--ghost {
+  --fg: var(--ivory);
+  --bd: rgba(255, 255, 255, 0.55);
+  --hover-bg: var(--ivory);
+  --hover-fg: var(--forest-ink);
+  backdrop-filter: blur(6px);
+  background: rgba(13, 15, 14, 0.15);
+}
+.btn--ghost-dark {
+  --fg: var(--forest-ink);
+  --bd: rgba(27, 30, 28, 0.35);
+  --hover-bg: var(--forest);
+}
+.btn--outline {
+  --fg: currentColor;
+  --bd: currentColor;
+  --hover-bg: var(--gold);
+  --hover-fg: var(--forest-ink);
+  min-height: 42px;
+  padding: 0 20px;
+  font-size: 11px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+.link-arrow svg {
+  transition: transform 0.4s var(--ease);
+}
+
+/* ---------- Animaciones ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1.1s var(--ease-out), transform 1.1s var(--ease-out);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+.img-fade {
+  opacity: 0;
+  transition: opacity 0.9s var(--ease), transform 1.4s var(--ease-out);
+}
+.img-fade.is-loaded {
+  opacity: 1;
+}
+.img-empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--beige-2), var(--sand));
+}
+.hero-anim {
+  opacity: 0;
+  animation: rise 1.4s var(--ease-out) forwards;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.page-fade {
+  animation: fadeIn 0.7s var(--ease) both;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+.spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  border-top-color: var(--gold);
+  animation: spin 0.9s linear infinite;
+  display: inline-block;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.page-loading {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+}
+.skeleton {
+  background: linear-gradient(100deg, var(--beige) 30%, var(--ivory) 50%, var(--beige) 70%);
+  background-size: 300% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal,
+  .hero-anim {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
