@@ -45,6 +45,17 @@ export function ContentAdmin() {
               </div>
               <Field label="…o enlace de YouTube / Vimeo para el fondo" hint="Si hay video, se muestra en lugar de la foto (la foto se usa mientras carga)."><TextInput value={h.hero_video.match(/youtu|vimeo/) ? h.hero_video : ''} onChange={(v) => update('home', { hero_video: v })} placeholder="https://www.youtube.com/watch?v=…" /></Field>
             </Card>
+            <Card title="¿Cómo llegar? (ventana con video y mapa)">
+              <div className="a-grid">
+                <Field label="Título de la ventana" hint="Escribe *entre asteriscos* la palabra que quieres resaltar en cursiva dorada."><TextInput value={h.arrival.title} onChange={(v) => update('home', { arrival: { ...h.arrival, title: v } })} /></Field>
+                <Field label="Texto del botón"><TextInput value={h.arrival.button} onChange={(v) => update('home', { arrival: { ...h.arrival, button: v } })} /></Field>
+                <Field label="Lugar que muestra el mapa" hint="Nombre del hotel como aparece en Google Maps, o coordenadas (ej.: 4.0827,-73.5512)." wide><TextInput value={draft.contact.map_query} onChange={(v) => update('contact', { map_query: v })} /></Field>
+              </div>
+              <div className="a-grid a-grid--media">
+                <ImageField label="Video del camino (opcional)" accept="video/*" value={h.arrival.video.match(/youtu|vimeo/) ? '' : h.arrival.video} onChange={(v) => update('home', { arrival: { ...h.arrival, video: v } })} folder="portadas" />
+              </div>
+              <Field label="…o enlace de YouTube / Vimeo del video" hint="Si no pones video, la ventana muestra solo el mapa."><TextInput value={h.arrival.video.match(/youtu|vimeo/) ? h.arrival.video : ''} onChange={(v) => update('home', { arrival: { ...h.arrival, video: v } })} placeholder="https://www.youtube.com/watch?v=…" /></Field>
+            </Card>
             <Card title="Presentación">
               <div className="a-grid">
                 <Field label="Texto pequeño"><TextInput value={h.intro_kicker} onChange={(v) => update('home', { intro_kicker: v })} /></Field>

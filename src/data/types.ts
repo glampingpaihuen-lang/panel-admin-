@@ -94,6 +94,8 @@ export interface SiteContent {
     address: string;
     city: string;
     maps_url: string;
+    /** Lo que se busca en el mapa (nombre del lugar o coordenadas "4.1,-73.5"). */
+    map_query: string;
     instagram: string;
     facebook: string;
     tiktok: string;
@@ -105,6 +107,8 @@ export interface SiteContent {
     hero_subtitle: string;
     hero_image: string;
     hero_video: string;
+    /** Ventana "¿Cómo llegar?": título, texto del botón y video del camino (archivo o YouTube). */
+    arrival: { title: string; button: string; video: string };
     intro_kicker: string;
     intro_title: string;
     intro_text: string;

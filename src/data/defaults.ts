@@ -31,6 +31,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     address: '',
     city: 'Villavicencio, Meta',
     maps_url: '',
+    map_query: 'Hotel Rosalinda Campestre del Llano, Villavicencio, Meta',
     instagram: '',
     facebook: '',
     tiktok: '',
@@ -42,6 +43,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     hero_subtitle: 'Naturaleza, descanso y experiencias inolvidables',
     hero_image: foto('piscina-noche'),
     hero_video: '',
+    arrival: { title: '¿Cómo *llegar?*', button: 'Cómo llegar', video: '' },
     intro_kicker: 'Hotel Rosalinda',
     intro_title: 'Un lugar para bajar el ritmo y volver a lo *esencial*',
     intro_text:
