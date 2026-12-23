@@ -1318,3 +1318,4 @@ textarea.a-input {
 .a-install-card ol { margin: 0 0 0.9rem; padding-left: 1.2rem; line-height: 1.55; }
 .a-install-card li { margin-bottom: 0.35rem; }
 .a-install-card p { color: #5b635e; font-size: 0.92rem; margin: 0 0 1rem; }
+.a-login-other { background: none; border: 0; color: rgba(255, 255, 255, 0.7); font: inherit; font-size: 0.85rem; text-decoration: underline; cursor: pointer; margin: -0.3rem auto 0.4rem; display: block; }

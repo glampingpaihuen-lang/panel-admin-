@@ -10,7 +10,8 @@ import type { EventItem, MediaItem, SiteContent, Unit } from './types';
 const BUCKET = 'media';
 
 export function createSupabaseStore(url: string, key: string): Store {
-  const sb = createClient(url, key);
+  // La sesión queda guardada en el equipo: solo se pide la contraseña la primera vez.
+  const sb = createClient(url, key, { auth: { persistSession: true, autoRefreshToken: true } });
   const marker = `/storage/v1/object/public/${BUCKET}/`;
 
   const check = <T,>(res: { data: T; error: { message: string } | null }): T => {
@@ -111,7 +112,7 @@ export function createSupabaseStore(url: string, key: string): Store {
     },
     async signIn(email, password) {
       const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) throw new Error(error.message === 'Invalid login credentials' ? 'Correo o contraseña incorrectos.' : error.message);
+      if (error) throw new Error(error.message === 'Invalid login credentials' ? 'Contraseña incorrecta.' : error.message);
     },
     async signOut() {
       await sb.auth.signOut();

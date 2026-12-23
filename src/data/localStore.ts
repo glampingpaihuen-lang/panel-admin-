@@ -162,13 +162,13 @@ export function createLocalStore(): Store {
       blobUrls.delete(id);
     },
 
-    getUser: async () => (sessionStorage.getItem(AUTH_KEY) ? 'demo' : null),
+    getUser: async () => (localStorage.getItem(AUTH_KEY) ? 'demo' : null),
     async signIn(_email, password) {
       if (password !== DEMO_PASSWORD) throw new Error('Contraseña incorrecta.');
-      sessionStorage.setItem(AUTH_KEY, '1');
+      localStorage.setItem(AUTH_KEY, '1');
     },
     async signOut() {
-      sessionStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(AUTH_KEY);
     },
   };
 
