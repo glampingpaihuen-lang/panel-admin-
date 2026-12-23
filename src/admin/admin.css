@@ -1293,3 +1293,28 @@ textarea.a-input {
   .ve-devices { display: none; }
   .ve-pages { overflow-x: auto; max-width: 100%; }
 }
+
+/* ---------- Instalar app ---------- */
+.a-install-rail { color: #e2cf9f; }
+.a-install-login {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  width: 100%; margin-top: 0.7rem; padding: 0.75rem 1rem;
+  border-radius: 999px; border: 1px solid rgba(226, 207, 159, 0.55);
+  background: rgba(226, 207, 159, 0.12); color: #f3e6c4;
+  font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.a-install-login:hover { background: rgba(226, 207, 159, 0.22); border-color: #e2cf9f; }
+.a-install-help {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 1.25rem;
+  background: rgba(10, 14, 12, 0.55); backdrop-filter: blur(6px);
+}
+.a-install-card {
+  width: min(420px, 100%); background: #fff; color: #1d2420; border-radius: 22px;
+  padding: 1.6rem 1.5rem 1.4rem; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); text-align: left;
+}
+.a-install-card img { display: block; margin: 0 auto 0.6rem; border-radius: 16px; }
+.a-install-card h2 { text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; margin: 0 0 0.8rem; }
+.a-install-card ol { margin: 0 0 0.9rem; padding-left: 1.2rem; line-height: 1.55; }
+.a-install-card li { margin-bottom: 0.35rem; }
+.a-install-card p { color: #5b635e; font-size: 0.92rem; margin: 0 0 1rem; }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { InstallButton } from './InstallButton';
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { SITE_URL, store } from '../data/store';
 import { LogoImage } from '../components/Logo';
@@ -57,6 +58,7 @@ export default function AdminApp() {
               ))}
             </nav>
             <div className="a-side-foot">
+              <InstallButton />
               <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="a-nav-link" data-tip="Ver la página" aria-label="Ver la página"><Icon name="external" size={18} /> <span className="a-nav-label">Ver la página</span></a>
               <button className="a-nav-link" data-tip="Cerrar sesión" aria-label="Cerrar sesión" onClick={async () => { await store.signOut(); setUser(null); }}><Icon name="logout" size={18} /> <span className="a-nav-label">Cerrar sesión</span></button>
             </div>

@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { App } from './App';
+import './lib/install';
 import { store } from './data/store';
 import { ContentProvider } from './context/ContentContext';
 import './styles/base.css';

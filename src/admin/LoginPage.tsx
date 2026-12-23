@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { SITE_URL, store } from '../data/store';
 import { LogoImage } from '../components/Logo';
 import { errMsg } from './ui';
+import { InstallButton } from './InstallButton';
 
 export function LoginPage({ onLogin }: { onLogin: (user: string) => void }) {
   const demo = store.mode === 'demo';
@@ -43,6 +44,7 @@ export function LoginPage({ onLogin }: { onLogin: (user: string) => void }) {
         {demo && <p className="a-hint">Modo demostración (sin Supabase).</p>}
         {error && <p className="a-error">{error}</p>}
         <button className="a-btn a-btn--primary a-btn--block" disabled={busy}>{busy ? 'Entrando…' : 'Entrar'}</button>
+        <InstallButton variant="login" />
         <a href={SITE_URL} className="a-login-back">Ver la página web →</a>
       </form>
     </div>
